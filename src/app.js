@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path'); // <-- 1. Agrega esto
 const authRoutes = require('./routes/auth.routes');
 const urlRoutes = require('./routes/url.routes');
 
@@ -6,9 +7,12 @@ const app = express();
 
 app.use(express.json());
 
+// 2. Agrega esta línea para servir el frontend
+app.use(express.static(path.join(__dirname, '../public')));
+
 // Rutas
 app.use('/auth', authRoutes);
-app.use('/', urlRoutes); // expone /url/:shortUrl y /urls/...
+app.use('/', urlRoutes);
 
 // 404
 app.use((req, res) => {
